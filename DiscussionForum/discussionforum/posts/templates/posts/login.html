@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Discussion Forum</title>
+  </head>
+  <body>
+    <header>
+      <h1>Discussion Forum</h1>
+      {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}">logout</a> / <a href="{% url 'post-create' %}">new post</a>
+      {% else %}
+        <a href="{% url 'login' %}">login</a> / <a href="{% url 'register' %}">register</a>
+      {% endif %}
+      <hr>
+    </header>
+    <form method="POST" novalidate>
+	    {% csrf_token %}
+	    <h2>Login</h2>
+	    {{form.as_p}}
+	    <input type="submit" value="Login" />
+	    <p>Don't have an account? <a href="{%url 'register' %}">Register</a></p>
+    </form>
+  </body>
+</html>
